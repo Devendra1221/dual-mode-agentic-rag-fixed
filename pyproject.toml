@@ -1,0 +1,8 @@
+[project]
+name = "dual-mode-agentic-rag-chatbot"
+version = "0.1.0"
+description = "Dual-Mode Agentic RAG Chatbot (FastAPI + LangChain + Groq + FAISS + SQLite)"
+requires-python = ">=3.11"
+
+[tool.vercel]
+entrypoint = "backend.main:app"

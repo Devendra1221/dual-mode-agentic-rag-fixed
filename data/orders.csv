@@ -1,0 +1,201 @@
+order_id,customer,product,amount,status,order_date
+1001,Uma Scott,AcmeSound Mini Speaker,59.99,shipped,2026-03-04
+1002,Henry Moore,Acme SmartWatch Series 3,599.97,completed,2026-05-20
+1003,Carol White,Acme Laptop Stand,49.99,completed,2026-02-25
+1004,Henry Moore,AcmePro X1 Headphones,449.97,completed,2026-05-20
+1005,Noah Martin,Acme USB-C Hub,79.98,pending,2026-01-02
+1006,Yara Carter,Acme SmartWatch Series 3,599.97,completed,2026-03-13
+1007,Emma Davis,Acme USB-C Hub,79.98,completed,2026-04-08
+1008,David Brown,AcmePro X2 Headphones,359.98,pending,2026-01-12
+1009,Xander Nelson,Acme Mechanical Keyboard,269.97,completed,2026-04-07
+1010,Carol White,Acme Wireless Charger,89.97,pending,2026-04-03
+1011,Sam Young,Acme USB-C Hub,119.97,completed,2026-02-28
+1012,Yara Carter,Acme Wireless Charger,29.99,cancelled,2026-01-26
+1013,Mia Harris,Acme Wireless Charger,59.98,pending,2026-04-04
+1014,Frank Miller,AcmePro X2 Headphones,359.98,completed,2026-03-10
+1015,Wendy Baker,AcmeSound Mini Speaker,179.97,pending,2026-05-17
+1016,Xander Nelson,Acme USB-C Hub,39.99,completed,2026-03-11
+1017,Diana Phillips,Acme USB-C Hub,119.97,completed,2026-01-15
+1018,Henry Moore,AcmePro X1 Headphones,299.98,completed,2026-01-17
+1019,Grace Wilson,AcmePro X2 Headphones,179.99,shipped,2026-04-12
+1020,Carlos Turner,Acme Mechanical Keyboard,89.99,completed,2026-03-05
+1021,Xander Nelson,Acme Wireless Charger,89.97,pending,2026-05-30
+1022,Mia Harris,AcmePro X2 Headphones,179.99,refunded,2026-02-05
+1023,Quinn Hall,Acme Mechanical Keyboard,89.99,shipped,2026-01-29
+1024,Emma Davis,Acme SmartWatch Series 3,599.97,completed,2026-01-17
+1025,Mia Harris,Acme Laptop Stand,149.97,refunded,2026-05-16
+1026,Ivy Taylor,AcmePro X1 Headphones,449.97,shipped,2026-05-18
+1027,Yara Carter,Acme Wireless Charger,89.97,completed,2026-03-17
+1028,Noah Martin,Acme SmartWatch Series 3,399.98,completed,2026-03-09
+1029,Quinn Hall,Acme SmartWatch Series 3,599.97,cancelled,2026-06-10
+1030,Jack Anderson,Acme USB-C Hub,39.99,completed,2026-02-11
+1031,Rachel Allen,AcmePro X1 Headphones,449.97,completed,2026-01-05
+1032,David Brown,AcmePro X2 Headphones,359.98,completed,2026-03-03
+1033,Carlos Turner,AcmeSound Mini Speaker,59.99,shipped,2026-01-18
+1034,Yara Carter,Acme SmartWatch Series 3,199.99,shipped,2026-05-21
+1035,Frank Miller,Acme Wireless Charger,89.97,cancelled,2026-04-19
+1036,Grace Wilson,Acme USB-C Hub,119.97,completed,2026-04-06
+1037,Olivia Lee,Acme Mechanical Keyboard,89.99,completed,2026-01-17
+1038,Karen Thomas,AcmePro X1 Headphones,449.97,pending,2026-05-31
+1039,Henry Moore,AcmePro X1 Headphones,149.99,shipped,2026-01-16
+1040,Henry Moore,AcmeSound Mini Speaker,59.99,cancelled,2026-01-19
+1041,Quinn Hall,Acme USB-C Hub,79.98,shipped,2026-02-24
+1042,Rachel Allen,Acme SmartWatch Series 3,599.97,refunded,2026-05-27
+1043,Sam Young,Acme Mechanical Keyboard,89.99,shipped,2026-04-15
+1044,Grace Wilson,AcmeSound Mini Speaker,59.99,shipped,2026-04-01
+1045,Noah Martin,Acme Laptop Stand,99.98,cancelled,2026-01-14
+1046,Victor Green,AcmeSound Mini Speaker,59.99,completed,2026-03-28
+1047,Zoe Mitchell,AcmeSound Mini Speaker,59.99,completed,2026-05-18
+1048,Olivia Lee,Acme SmartWatch Series 3,399.98,completed,2026-04-29
+1049,Henry Moore,AcmeSound Mini Speaker,119.98,shipped,2026-05-21
+1050,David Brown,AcmePro X1 Headphones,449.97,refunded,2026-01-04
+1051,Carol White,Acme USB-C Hub,39.99,completed,2026-05-04
+1052,Grace Wilson,Acme Laptop Stand,49.99,completed,2026-01-01
+1053,Mia Harris,Acme Wireless Charger,59.98,completed,2026-05-23
+1054,Victor Green,Acme Mechanical Keyboard,89.99,completed,2026-02-25
+1055,Bob Smith,AcmePro X1 Headphones,449.97,completed,2026-01-13
+1056,Sam Young,Acme Mechanical Keyboard,269.97,cancelled,2026-05-16
+1057,Frank Miller,AcmePro X1 Headphones,449.97,completed,2026-02-17
+1058,Carol White,AcmeSound Mini Speaker,179.97,cancelled,2026-04-14
+1059,David Brown,Acme USB-C Hub,119.97,pending,2026-06-08
+1060,Carol White,Acme Laptop Stand,149.97,pending,2026-05-14
+1061,Karen Thomas,Acme Wireless Charger,29.99,shipped,2026-03-22
+1062,Henry Moore,Acme Wireless Charger,59.98,completed,2026-03-18
+1063,Olivia Lee,AcmePro X2 Headphones,179.99,completed,2026-06-09
+1064,Sam Young,AcmeSound Mini Speaker,59.99,pending,2026-05-10
+1065,Ivy Taylor,Acme SmartWatch Series 3,399.98,cancelled,2026-03-04
+1066,Leo Jackson,Acme Wireless Charger,29.99,completed,2026-05-20
+1067,Wendy Baker,Acme Wireless Charger,89.97,refunded,2026-05-16
+1068,Alice Johnson,Acme Wireless Charger,89.97,completed,2026-02-04
+1069,Ivy Taylor,AcmeSound Mini Speaker,59.99,shipped,2026-02-09
+1070,Ivy Taylor,Acme Wireless Charger,89.97,completed,2026-03-29
+1071,Grace Wilson,Acme Wireless Charger,89.97,completed,2026-01-14
+1072,Carol White,Acme Laptop Stand,99.98,completed,2026-03-27
+1073,Yara Carter,Acme SmartWatch Series 3,599.97,refunded,2026-02-11
+1074,Xander Nelson,Acme Mechanical Keyboard,269.97,shipped,2026-05-24
+1075,Alice Johnson,AcmeSound Mini Speaker,59.99,refunded,2026-02-08
+1076,Rachel Allen,AcmePro X1 Headphones,299.98,pending,2026-02-07
+1077,Noah Martin,Acme SmartWatch Series 3,199.99,completed,2026-01-11
+1078,Carlos Turner,AcmePro X2 Headphones,179.99,shipped,2026-01-27
+1079,Leo Jackson,Acme Laptop Stand,149.97,shipped,2026-03-02
+1080,Bella Roberts,Acme SmartWatch Series 3,199.99,cancelled,2026-01-07
+1081,Frank Miller,AcmePro X2 Headphones,359.98,shipped,2026-03-05
+1082,Ivy Taylor,Acme SmartWatch Series 3,599.97,completed,2026-01-10
+1083,Bella Roberts,Acme Mechanical Keyboard,89.99,completed,2026-04-28
+1084,Leo Jackson,Acme Wireless Charger,29.99,completed,2026-02-19
+1085,Mia Harris,AcmePro X2 Headphones,359.98,cancelled,2026-03-13
+1086,Leo Jackson,Acme Laptop Stand,149.97,refunded,2026-05-18
+1087,Karen Thomas,AcmePro X1 Headphones,149.99,cancelled,2026-03-08
+1088,Frank Miller,Acme Wireless Charger,29.99,completed,2026-04-22
+1089,Leo Jackson,AcmePro X2 Headphones,359.98,pending,2026-05-11
+1090,David Brown,Acme Laptop Stand,149.97,completed,2026-01-12
+1091,Wendy Baker,Acme Laptop Stand,49.99,pending,2026-05-18
+1092,Victor Green,Acme USB-C Hub,79.98,completed,2026-03-26
+1093,Tina King,AcmePro X2 Headphones,539.97,shipped,2026-03-18
+1094,Quinn Hall,Acme Wireless Charger,89.97,completed,2026-04-14
+1095,Wendy Baker,Acme Wireless Charger,89.97,completed,2026-04-18
+1096,Victor Green,Acme Laptop Stand,149.97,shipped,2026-02-14
+1097,Tina King,Acme Wireless Charger,59.98,pending,2026-01-01
+1098,Jack Anderson,Acme Wireless Charger,29.99,completed,2026-05-29
+1099,Tina King,AcmePro X2 Headphones,359.98,completed,2026-02-24
+1100,Quinn Hall,Acme Mechanical Keyboard,269.97,completed,2026-01-22
+1101,Jack Anderson,AcmePro X2 Headphones,179.99,shipped,2026-03-02
+1102,Victor Green,Acme Wireless Charger,29.99,shipped,2026-02-07
+1103,Alice Johnson,AcmePro X1 Headphones,149.99,refunded,2026-06-06
+1104,Bella Roberts,AcmeSound Mini Speaker,119.98,completed,2026-06-11
+1105,Sam Young,Acme USB-C Hub,119.97,shipped,2026-05-07
+1106,Mia Harris,Acme USB-C Hub,39.99,shipped,2026-01-02
+1107,Carlos Turner,AcmeSound Mini Speaker,119.98,completed,2026-05-13
+1108,Olivia Lee,AcmePro X1 Headphones,449.97,completed,2026-02-01
+1109,Olivia Lee,Acme SmartWatch Series 3,399.98,shipped,2026-05-24
+1110,Tina King,AcmePro X2 Headphones,359.98,pending,2026-05-10
+1111,Noah Martin,Acme Mechanical Keyboard,89.99,shipped,2026-05-02
+1112,Olivia Lee,Acme Wireless Charger,29.99,shipped,2026-03-12
+1113,Yara Carter,Acme Mechanical Keyboard,269.97,completed,2026-04-23
+1114,Carol White,Acme Wireless Charger,29.99,completed,2026-03-23
+1115,Carlos Turner,AcmeSound Mini Speaker,59.99,completed,2026-04-09
+1116,Wendy Baker,Acme SmartWatch Series 3,599.97,completed,2026-04-17
+1117,Noah Martin,AcmePro X2 Headphones,539.97,completed,2026-01-16
+1118,Grace Wilson,Acme Laptop Stand,99.98,cancelled,2026-05-30
+1119,Wendy Baker,AcmePro X1 Headphones,449.97,completed,2026-01-02
+1120,Leo Jackson,Acme Wireless Charger,59.98,cancelled,2026-04-18
+1121,Rachel Allen,Acme USB-C Hub,79.98,completed,2026-04-22
+1122,Paul Walker,AcmePro X1 Headphones,299.98,completed,2026-04-14
+1123,Xander Nelson,Acme SmartWatch Series 3,399.98,cancelled,2026-06-09
+1124,Rachel Allen,AcmePro X1 Headphones,299.98,pending,2026-01-07
+1125,Carol White,Acme Laptop Stand,49.99,cancelled,2026-02-16
+1126,Bob Smith,Acme Wireless Charger,59.98,completed,2026-04-27
+1127,Karen Thomas,AcmePro X2 Headphones,359.98,completed,2026-04-18
+1128,Ivy Taylor,AcmeSound Mini Speaker,119.98,completed,2026-05-19
+1129,Bob Smith,AcmePro X2 Headphones,179.99,shipped,2026-01-11
+1130,Yara Carter,AcmePro X1 Headphones,149.99,completed,2026-01-06
+1131,Tina King,Acme SmartWatch Series 3,199.99,completed,2026-01-30
+1132,Sam Young,Acme USB-C Hub,79.98,shipped,2026-04-05
+1133,Frank Miller,AcmeSound Mini Speaker,59.99,refunded,2026-01-28
+1134,Sam Young,AcmePro X1 Headphones,299.98,pending,2026-04-07
+1135,Mia Harris,Acme USB-C Hub,39.99,pending,2026-06-10
+1136,Henry Moore,AcmeSound Mini Speaker,179.97,shipped,2026-06-03
+1137,Zoe Mitchell,AcmeSound Mini Speaker,179.97,shipped,2026-03-30
+1138,Rachel Allen,Acme Laptop Stand,149.97,completed,2026-05-10
+1139,Uma Scott,AcmePro X2 Headphones,179.99,shipped,2026-05-06
+1140,David Brown,Acme Laptop Stand,99.98,pending,2026-04-28
+1141,Wendy Baker,Acme SmartWatch Series 3,399.98,completed,2026-05-14
+1142,Uma Scott,Acme Wireless Charger,89.97,shipped,2026-05-18
+1143,Yara Carter,Acme Mechanical Keyboard,179.98,completed,2026-06-01
+1144,Ivy Taylor,AcmePro X2 Headphones,179.99,shipped,2026-01-23
+1145,Ivy Taylor,Acme Mechanical Keyboard,89.99,shipped,2026-05-26
+1146,Tina King,Acme Laptop Stand,99.98,completed,2026-03-25
+1147,Frank Miller,Acme Mechanical Keyboard,89.99,completed,2026-03-08
+1148,Karen Thomas,Acme Wireless Charger,89.97,shipped,2026-03-12
+1149,Rachel Allen,AcmePro X1 Headphones,449.97,refunded,2026-01-22
+1150,Henry Moore,Acme Laptop Stand,99.98,pending,2026-03-03
+1151,Wendy Baker,Acme Mechanical Keyboard,269.97,shipped,2026-04-25
+1152,Zoe Mitchell,AcmePro X1 Headphones,149.99,completed,2026-04-14
+1153,Wendy Baker,Acme USB-C Hub,79.98,shipped,2026-04-05
+1154,Paul Walker,AcmePro X2 Headphones,359.98,refunded,2026-05-21
+1155,Karen Thomas,AcmePro X2 Headphones,539.97,completed,2026-03-20
+1156,Ivy Taylor,Acme USB-C Hub,39.99,shipped,2026-03-22
+1157,David Brown,Acme SmartWatch Series 3,199.99,completed,2026-05-04
+1158,Ivy Taylor,Acme Wireless Charger,29.99,shipped,2026-03-17
+1159,Henry Moore,AcmePro X2 Headphones,179.99,completed,2026-05-17
+1160,Emma Davis,Acme Wireless Charger,29.99,refunded,2026-05-22
+1161,Jack Anderson,Acme SmartWatch Series 3,599.97,cancelled,2026-05-06
+1162,David Brown,AcmePro X1 Headphones,449.97,completed,2026-05-03
+1163,Olivia Lee,AcmePro X2 Headphones,179.99,refunded,2026-03-06
+1164,Bella Roberts,Acme Mechanical Keyboard,89.99,shipped,2026-04-13
+1165,Paul Walker,AcmeSound Mini Speaker,179.97,pending,2026-01-14
+1166,Emma Davis,Acme SmartWatch Series 3,599.97,refunded,2026-01-22
+1167,Henry Moore,AcmeSound Mini Speaker,179.97,shipped,2026-06-05
+1168,Tina King,Acme USB-C Hub,119.97,completed,2026-04-24
+1169,Jack Anderson,Acme Laptop Stand,99.98,pending,2026-01-16
+1170,Tina King,AcmeSound Mini Speaker,59.99,pending,2026-03-09
+1171,Victor Green,AcmeSound Mini Speaker,59.99,completed,2026-05-22
+1172,Carol White,Acme SmartWatch Series 3,199.99,completed,2026-06-02
+1173,Paul Walker,Acme Wireless Charger,29.99,completed,2026-03-14
+1174,Wendy Baker,Acme Mechanical Keyboard,89.99,shipped,2026-03-09
+1175,Zoe Mitchell,Acme USB-C Hub,79.98,completed,2026-02-27
+1176,Uma Scott,Acme SmartWatch Series 3,399.98,shipped,2026-01-19
+1177,Bob Smith,Acme SmartWatch Series 3,399.98,pending,2026-05-26
+1178,Diana Phillips,Acme Wireless Charger,59.98,completed,2026-03-19
+1179,Wendy Baker,Acme Laptop Stand,99.98,pending,2026-05-07
+1180,Olivia Lee,AcmeSound Mini Speaker,179.97,completed,2026-04-21
+1181,Xander Nelson,AcmePro X2 Headphones,539.97,completed,2026-01-24
+1182,Henry Moore,AcmePro X1 Headphones,449.97,shipped,2026-05-28
+1183,Bob Smith,Acme SmartWatch Series 3,399.98,pending,2026-04-24
+1184,Diana Phillips,Acme Wireless Charger,29.99,refunded,2026-04-22
+1185,Uma Scott,Acme Mechanical Keyboard,89.99,completed,2026-04-15
+1186,Karen Thomas,AcmePro X2 Headphones,539.97,completed,2026-02-11
+1187,Karen Thomas,Acme Laptop Stand,149.97,completed,2026-04-13
+1188,Aaron Perez,AcmePro X1 Headphones,299.98,completed,2026-03-06
+1189,Karen Thomas,AcmeSound Mini Speaker,119.98,cancelled,2026-01-01
+1190,Victor Green,Acme Mechanical Keyboard,179.98,completed,2026-05-13
+1191,Leo Jackson,Acme Mechanical Keyboard,269.97,completed,2026-01-14
+1192,Grace Wilson,Acme Wireless Charger,89.97,completed,2026-03-15
+1193,Olivia Lee,Acme Mechanical Keyboard,89.99,completed,2026-06-11
+1194,Tina King,Acme USB-C Hub,119.97,completed,2026-05-22
+1195,Alice Johnson,Acme Laptop Stand,49.99,completed,2026-01-30
+1196,Olivia Lee,AcmeSound Mini Speaker,179.97,shipped,2026-05-08
+1197,Diana Phillips,Acme Wireless Charger,89.97,shipped,2026-04-17
+1198,Aaron Perez,Acme Mechanical Keyboard,179.98,completed,2026-05-22
+1199,Emma Davis,Acme Laptop Stand,49.99,cancelled,2026-05-11
+1200,Xander Nelson,Acme SmartWatch Series 3,199.99,completed,2026-04-17

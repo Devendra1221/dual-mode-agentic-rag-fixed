@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acme Corp Assistant</title>
+  <style>
+    /* ── Tokens ───────────────────────────────────────────────── */
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #161922;
+      --border:    #252a35;
+      --accent:    #3b82f6;
+      --accent-dim:#1e3a5f;
+      --rag-badge: #059669;
+      --sql-badge: #d97706;
+      --both-badge:#7c3aed;
+      --none-badge:#6b7280;
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --code-bg:   #0a0c10;
+      --user-bg:   #1e293b;
+      --bot-bg:    #161922;
+      --font-mono: "JetBrains Mono", "Fira Code", monospace;
+      --font-sans: "Inter", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .logo {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+    }
+    header h1 { font-size: 15px; font-weight: 600; letter-spacing: -.3px; }
+    header p  { font-size: 12px; color: var(--muted); }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      margin-left: auto;
+      box-shadow: 0 0 6px #22c55e88;
+    }
+
+    /* ── Chat area ─────────────────────────────────────────────── */
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+    #chat::-webkit-scrollbar { width: 5px; }
+    #chat::-webkit-scrollbar-track { background: transparent; }
+    #chat::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── Messages ─────────────────────────────────────────────── */
+    .msg { display: flex; flex-direction: column; gap: 6px; max-width: 820px; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot  { align-self: flex-start; align-items: flex-start; }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 12px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .user .bubble {
+      background: var(--user-bg);
+      border: 1px solid var(--border);
+      border-bottom-right-radius: 3px;
+    }
+    .bot .bubble {
+      background: var(--bot-bg);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 3px;
+      min-width: 200px;
+    }
+
+    /* ── Tool badges ──────────────────────────────────────────── */
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+    .badge-rag  { background: #05966922; color: var(--rag-badge); border: 1px solid #05966944; }
+    .badge-sql  { background: #d9770622; color: var(--sql-badge); border: 1px solid #d9770644; }
+    .badge-both { background: #7c3aed22; color: var(--both-badge); border: 1px solid #7c3aed44; }
+    .badge-none { background: #6b728022; color: var(--none-badge); border: 1px solid #6b728044; }
+
+    /* ── SQL block ────────────────────────────────────────────── */
+    .sql-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--sql-badge);
+      border-radius: 8px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .sql-header {
+      padding: 6px 12px;
+      background: #ffffff08;
+      color: var(--sql-badge);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+    .sql-code { padding: 10px 12px; color: #94a3b8; overflow-x: auto; }
+
+    /* ── Citations ────────────────────────────────────────────── */
+    .citations {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 4px;
+    }
+    .cite-chip {
+      font-size: 11px;
+      background: #05966914;
+      border: 1px solid #05966933;
+      color: var(--rag-badge);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+    }
+
+    /* ── Typing cursor ────────────────────────────────────────── */
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 14px;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink .7s steps(1) infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── Welcome ──────────────────────────────────────────────── */
+    .welcome {
+      align-self: center;
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 500px;
+    }
+    .welcome h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .welcome p  { color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color .2s, background .2s;
+    }
+    .chip:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+    /* ── Input bar ─────────────────────────────────────────────── */
+    footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    textarea {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 10px 14px;
+      resize: none;
+      max-height: 120px;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color .2s;
+      overflow-y: auto;
+    }
+    textarea:focus { border-color: var(--accent); }
+    textarea::placeholder { color: var(--muted); }
+
+    button#send-btn {
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 10px 16px;
+      transition: background .2s, transform .1s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    button#send-btn:hover:not(:disabled) { background: #2563eb; }
+    button#send-btn:active { transform: scale(.95); }
+    button#send-btn:disabled { background: var(--border); cursor: not-allowed; }
+
+    .hint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+    /* ── Error ─────────────────────────────────────────────────── */
+    .error-bubble {
+      background: #450a0a;
+      border: 1px solid #b91c1c;
+      border-radius: 8px;
+      color: #fca5a5;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">A</div>
+  <div>
+    <h1>Acme Corp Assistant</h1>
+    <p>Policies · Products · Orders</p>
+  </div>
+  <div class="status-dot" title="Online"></div>
+</header>
+
+<div id="chat">
+  <div class="welcome" id="welcome">
+    <h2>Ask me anything about Acme Corp</h2>
+    <p>I can answer questions about HR policies, product info, returns, and live order data — and I'll tell you exactly which source I used.</p>
+    <div class="chips">
+      <span class="chip" onclick="ask(this)">What is the refund window?</span>
+      <span class="chip" onclick="ask(this)">How many orders are pending?</span>
+      <span class="chip" onclick="ask(this)">What is the battery life of X1 headphones?</span>
+      <span class="chip" onclick="ask(this)">Total revenue last month?</span>
+      <span class="chip" onclick="ask(this)">How many sick days do employees get?</span>
+      <span class="chip" onclick="ask(this)">Which customer spent the most?</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="input-row">
+    <textarea id="input" placeholder="Ask about policies, products, or orders…" rows="1"
+      onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="send-btn" onclick="sendMessage()" title="Send">&#10148;</button>
+  </div>
+  <p class="hint">⏎ send &nbsp;·&nbsp; Shift+⏎ new line &nbsp;·&nbsp; <span style="color:var(--rag-badge)">■</span> RAG &nbsp;<span style="color:var(--sql-badge)">■</span> SQL</p>
+</footer>
+
+<script>
+  const chatEl  = document.getElementById('chat');
+  const inputEl = document.getElementById('input');
+  const sendBtn = document.getElementById('send-btn');
+  let history   = [];
+  let streaming = false;
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  }
+
+  function ask(chip) {
+    inputEl.value = chip.textContent;
+    autoResize(inputEl);
+    sendMessage();
+  }
+
+  function removeWelcome() {
+    const w = document.getElementById('welcome');
+    if (w) w.remove();
+  }
+
+  function appendUserMsg(text) {
+    removeWelcome();
+    const div = document.createElement('div');
+    div.className = 'msg user';
+    div.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
+    chatEl.appendChild(div);
+    scrollToBottom();
+  }
+
+  function createBotMsg() {
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.innerHTML = `
+      <div class="badges" id="badges"></div>
+      <div class="bubble" id="bubble"><span class="cursor"></span></div>
+      <div class="citations" id="cites"></div>
+      <div id="sqlbox"></div>`;
+    chatEl.appendChild(div);
+    scrollToBottom();
+    return div;
+  }
+
+  function setBadges(tools) {
+    const el = document.getElementById('badges');
+    if (!el) return;
+    el.innerHTML = tools.map(t => {
+      const cls = t === 'rag' ? 'badge-rag' : t === 'sql' ? 'badge-sql' : t === 'both' ? 'badge-both' : 'badge-none';
+      const label = t === 'rag' ? '📄 RAG' : t === 'sql' ? '🗄️ SQL' : t === 'both' ? '🔀 Both' : '⛔ Out of scope';
+      return `<span class="badge ${cls}">${label}</span>`;
+    }).join('');
+  }
+
+  function setSQL(sql) {
+    const el = document.getElementById('sqlbox');
+    if (!el || !sql) return;
+    el.innerHTML = `<div class="sql-block">
+      <div class="sql-header">Generated SQL</div>
+      <div class="sql-code">${escapeHtml(sql)}</div>
+    </div>`;
+  }
+
+  function setCitations(cites) {
+    const el = document.getElementById('cites');
+    if (!el || !cites.length) return;
+    el.innerHTML = cites.map(c =>
+      `<span class="cite-chip">[${c.id}] ${c.title}</span>`
+    ).join('');
+  }
+
+  let bubbleEl = null;
+  let textAccum = '';
+
+  function appendToken(token) {
+    if (!bubbleEl) return;
+    textAccum += token;
+    // Remove cursor, set text, re-add cursor
+    bubbleEl.innerHTML = escapeHtml(textAccum) + '<span class="cursor"></span>';
+    scrollToBottom();
+  }
+
+  function finaliseBubble() {
+    if (!bubbleEl) return;
+    bubbleEl.innerHTML = escapeHtml(textAccum);
+  }
+
+  async function sendMessage() {
+    if (streaming) return;
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    inputEl.value = '';
+    autoResize(inputEl);
+    sendBtn.disabled = true;
+    streaming = true;
+
+    appendUserMsg(text);
+    history.push({ role: 'user', content: text });
+
+    const botDiv = createBotMsg();
+    bubbleEl   = document.getElementById('bubble');
+    textAccum  = '';
+
+    try {
+      const resp = await fetch('/chat/stream', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: history.slice(0, -1) }),
+      });
+
+      if (!resp.ok) throw new Error(`Server error ${resp.status}`);
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split('\n');
+        buf = lines.pop();
+
+        for (const line of lines) {
+          if (!line.startsWith('data:')) continue;
+          const raw = line.slice(5).trim();
+          if (!raw) continue;
+          try {
+            const evt = JSON.parse(raw);
+            if (evt.type === 'meta') {
+              setBadges(evt.tools_used || []);
+              if (evt.sql)       setSQL(evt.sql);
+              if (evt.citations) setCitations(evt.citations);
+            } else if (evt.type === 'token') {
+              appendToken(evt.content);
+            } else if (evt.type === 'done') {
+              finaliseBubble();
+            }
+          } catch {}
+        }
+      }
+      finaliseBubble();
+      history.push({ role: 'assistant', content: textAccum });
+
+    } catch (err) {
+      bubbleEl.innerHTML = '';
+      const errDiv = document.createElement('div');
+      errDiv.className = 'error-bubble';
+      errDiv.textContent = `Error: ${err.message}`;
+      botDiv.appendChild(errDiv);
+    } finally {
+      streaming = false;
+      sendBtn.disabled = false;
+      bubbleEl = null;
+      inputEl.focus();
+    }
+  }
+
+  function scrollToBottom() {
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  inputEl.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "dual-mode-agentic-rag-chatbot",
+  "private": true,
+  "scripts": {
+    "dev": ".venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-3000}"
+  }
+}
