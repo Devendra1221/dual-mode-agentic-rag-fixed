@@ -43,6 +43,18 @@ WRITABLE_DIR = Path("/tmp/rag-chatbot") if os.getenv("VERCEL") else BASE_DIR
 DB_PATH   = WRITABLE_DIR / "data" / "db" / "orders.db"
 INDEX_DIR = WRITABLE_DIR / "data" / "index"
 
+def _load_env_file(path: Path) -> None:
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_env_file(BASE_DIR / ".env")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 MODEL_NAME   = "llama-3.1-8b-instant"
 CURRENT_DATE = "15 June 2026"
